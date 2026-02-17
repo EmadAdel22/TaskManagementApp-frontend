@@ -8,7 +8,7 @@ import { inject, Injectable } from '@angular/core';
 export class TaskService {
 
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:5164/swagger/index.html';
+  private apiUrl = 'http://localhost:5164/api/tasks';
 
   getTasks() {
     return this.http.get(this.apiUrl);
