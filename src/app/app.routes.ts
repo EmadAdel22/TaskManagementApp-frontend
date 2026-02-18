@@ -1,11 +1,10 @@
 import { Routes } from '@angular/router';
-import { LoginComponent } from './features/auth/login/login.component';
-import { RegisterComponent } from './features/auth/register/register.component';
-import { TaskListComponent } from './features/tasks/task-list/task-list.component';
 
 export const routes: Routes = [
-  { path: '', component: TaskListComponent },
-  { path: 'login', component: LoginComponent },
-  { path: 'register', component: RegisterComponent }
+  { path: '', loadComponent: () => import('./features/tasks/task-list/task-list.component').then(m => m.TaskListComponent) },
+  { path: 'task-list', loadComponent: () => import('./features/tasks/task-list/task-list.component').then(m => m.TaskListComponent) },
+
+  { path: 'login', loadComponent: () => import('./features/auth/login/login.component').then(m => m.LoginComponent) },
+  { path: 'register', loadComponent: () => import('./features/auth/register/register.component').then(m => m.RegisterComponent) }
 ];
 

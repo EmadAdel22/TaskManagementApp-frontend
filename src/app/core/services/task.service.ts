@@ -21,4 +21,8 @@ export class TaskService {
   deleteTask(id: number) {
     return this.http.delete(`${this.apiUrl}/${id}`);
   }
+
+  updateTask(id: number, updates: any) {
+    return this.http.put(`${this.apiUrl}/${id}`, updates);
+  }
 }
